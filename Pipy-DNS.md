@@ -23,6 +23,32 @@ dig @127.0.0.153 -p 5300 www.test.com a
 dig @127.0.0.153 -p 5300 www.hello.com a
 dig @127.0.0.153 -p 5300 www.flomesh.io a
 ```
-  
+## 2、dns-server demo  
+功能： 
+该demo实现了一个通用的dns服务器  
+1、可以在数据文件里面设置各种类型（type）的 dns resource record  
+2、实现了 dns 代理功能，将本地不能解析的请求转发到上游dns服务器来解析  
+3、对dns查询结果进行缓存处理  
+代码下载地址：  
+https://github.com/wanpf/pipy-dns-demo/tree/main/dns-server  
+包含的文件有：    
+dns.json  ： 数据文件，可以设置各种类型的dns记录。  
+dns.js    ： dns 功能模块  
+cache.js  ： dns 缓存功能模块  
+main.js      ： pjs 主文件  
+使用以上文件启动 pipy 进程  
+```bash
+pipy main.js
+```
+执行如下命令，测试dns解析：  
+```bash
+dig @127.0.0.1 -p 5300 a11b22c33d44.com a
+dig @127.0.0.1 -p 5300 a11b22c33d44.com aaaa
+dig @127.0.0.1 -p 5300 a11b22c33d44.com mx
+dig @127.0.0.1 -p 5300 _xmpp-client._tcp.a11b22c33d44.com srv
+dig @127.0.0.1 -p 5300 a11b22c33d44.com txt
+dig @127.0.0.1 -p 5300 10.139.168.192.in-addr.arpa ptr
+dig @127.0.0.1 -p 5300 flomesh.cn a
+```  
 
 
